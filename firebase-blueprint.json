@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "Rsvp": {
+      "title": "Rsvp",
+      "description": "Wedding guest RSVP submission with attendance, guest count, dietary preference, and personal message.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full name of the guest"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 150,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Guest email address"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^[+0-9\\s\\-()]{7,24}$",
+          "description": "Guest contact phone number"
+        },
+        "guestsCount": {
+          "type": "integer",
+          "description": "Number of attending guests (1 to 15)"
+        },
+        "attendance": {
+          "type": "string",
+          "enum": ["yes", "no"],
+          "description": "Whether the guest will attend"
+        },
+        "dietaryPreference": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Dietary preference key or note"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Personal message to the couple"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["te", "en"],
+          "description": "Language used when submitting"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of RSVP submission"
+        }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "phone",
+        "guestsCount",
+        "attendance",
+        "dietaryPreference",
+        "message",
+        "language",
+        "createdAt"
+      ]
+    },
+    "Wish": {
+      "title": "Wish",
+      "description": "Public wedding blessing or congratulatory message from a guest.",
+      "type": "object",
+      "properties": {
+        "guestName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Display name of the well-wisher"
+        },
+        "relation": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional relation to the bride or groom"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500,
+          "description": "Congratulatory wish in Telugu or English"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["te", "en"],
+          "description": "Language of the wish"
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Number of likes on the wish"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "hidden"],
+          "description": "Moderation status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        }
+      },
+      "required": [
+        "guestName",
+        "relation",
+        "message",
+        "language",
+        "likesCount",
+        "status",
+        "createdAt"
+      ]
+    },
+    "WeddingEvent": {
+      "title": "WeddingEvent",
+      "description": "A bilingual wedding ceremony or celebration event.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "titleTe": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "dateEn": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "dateTe": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "timeEn": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "timeTe": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "venueEn": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "venueTe": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "addressEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "addressTe": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "dressCodeEn": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "dressCodeTe": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "descriptionEn": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "descriptionTe": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "order",
+        "titleEn",
+        "titleTe",
+        "dateEn",
+        "dateTe",
+        "timeEn",
+        "timeTe",
+        "venueEn",
+        "venueTe",
+        "addressEn",
+        "addressTe",
+        "dressCodeEn",
+        "dressCodeTe",
+        "descriptionEn",
+        "descriptionTe",
+        "imageUrl",
+        "lat",
+        "lng",
+        "updatedAt"
+      ]
+    },
+    "GalleryPhoto": {
+      "title": "GalleryPhoto",
+      "description": "Curated wedding photography gallery item.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "titleTe": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "captionEn": { "type": "string", "maxLength": 240 },
+        "captionTe": { "type": "string", "maxLength": 300 },
+        "category": {
+          "type": "string",
+          "enum": ["preWedding", "engagement", "couple", "family", "traditional"]
+        },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "titleEn",
+        "titleTe",
+        "captionEn",
+        "captionTe",
+        "category",
+        "imageUrl",
+        "order",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/rsvps/{rsvpId}": {
+      "schema": { "$ref": "#/entities/Rsvp" },
+      "description": "Private guest RSVP submissions (create open for guests with strict schema validation, read/update/delete admin-only)."
+    },
+    "/wishes/{wishId}": {
+      "schema": { "$ref": "#/entities/Wish" },
+      "description": "Public guest wedding blessings and wishes with admin moderation."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/WeddingEvent" },
+      "description": "Bilingual wedding events schedule managed by admins."
+    },
+    "/gallery/{photoId}": {
+      "schema": { "$ref": "#/entities/GalleryPhoto" },
+      "description": "Bilingual wedding photo gallery managed by admins."
+    }
+  }
+}

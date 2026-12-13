@@ -1,0 +1,6 @@
+{
+  "name": "Forever Together – మన పెళ్లి వేడుక",
+  "description": "A luxury bilingual Telugu and English wedding website celebrating Ananya and Arjun on February 14, 2027, featuring a traditional digital wedding invitation, love story, event schedule, photo gallery, RSVP, guest wishes, gift registry, interactive Google Maps venue guide, and bilingual admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

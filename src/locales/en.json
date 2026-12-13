@@ -1,0 +1,318 @@
+{
+  "brand": {
+    "title": "Forever Together",
+    "subtitle": "Ananya & Arjun",
+    "dateTag": "February 14, 2027"
+  },
+  "nav": {
+    "home": "Home",
+    "ourStory": "Our Story",
+    "events": "Wedding Events",
+    "gallery": "Gallery",
+    "rsvp": "RSVP",
+    "wishes": "Send Wishes",
+    "gifts": "Gift Registry",
+    "venue": "Venue",
+    "contact": "Contact Us",
+    "admin": "Admin Dashboard",
+    "invitation": "Wedding Invitation"
+  },
+  "language": {
+    "switchLabel": "Language",
+    "english": "English",
+    "telugu": "తెలుగు",
+    "toggleFloating": "తెలుగు"
+  },
+  "hero": {
+    "kicker": "Subha Vivaha Mahotsavam · Hyderabad",
+    "headline": "Two Hearts, One Beautiful Journey",
+    "brideLabel": "Bride",
+    "brideName": "Ananya",
+    "groomLabel": "Groom",
+    "groomName": "Arjun",
+    "weddingDateLabel": "Auspicious Wedding Date",
+    "weddingDate": "February 14, 2027",
+    "muhurtham": "Sumuhurtham: 09:42 AM",
+    "invitationMessage": "With the blessings of our elders and the warmth of our loved ones, we joyfully invite you to celebrate the beginning of our forever.",
+    "exploreButton": "Explore Wedding",
+    "rsvpButton": "Join Our Celebration"
+  },
+  "countdown": {
+    "eyebrow": "Counting Down to Sumuhurtham",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "celebrating": "The Celebration Has Begun!"
+  },
+  "invitation": {
+    "sectionTitle": "Wedding Invitation",
+    "sectionSubtitle": "Sri Ganeshaya Namah · A Sacred Union of Two Families",
+    "mantra": "Om Sri Ganeshaya Namah",
+    "cardHeading": "Subha Vivaha Patrika",
+    "familiesLead": "Smt. Lakshmi & Sri Narayana Rao (Bride's Parents) along with Smt. Padmavathi & Sri Venkateswara Rao (Groom's Parents) cordially invite you to grace the auspicious wedding ceremony of their beloved children",
+    "brideFullName": "Chi. La. Sou. Ananya",
+    "brideParents": "Daughter of Smt. Lakshmi & Sri Narayana Rao",
+    "groomFullName": "Chi. Arjun",
+    "groomParents": "Son of Smt. Padmavathi & Sri Venkateswara Rao",
+    "weds": "Weds",
+    "dateTitle": "Date & Tithi",
+    "dateValue": "Sunday, February 14, 2027 (Magha Shukla Ashtami)",
+    "muhurthamTitle": "Auspicious Muhurtham",
+    "muhurthamValue": "09:42 AM · Vrishabha Lagnam",
+    "venueTitle": "Wedding Venue",
+    "venueValue": "Rajwada Heritage Mandapam, Taj Falaknuma Courtyard, Hyderabad",
+    "closingMessage": "Your gracious presence and heartfelt blessings are the finest gifts we could ever ask for.",
+    "downloadPdf": "Download Invitation PDF",
+    "downloadingPdf": "Preparing PDF...",
+    "shareWhatsapp": "Share on WhatsApp",
+    "copyLink": "Copy Website Link",
+    "linkCopied": "Link Copied!"
+  },
+  "story": {
+    "sectionTitle": "Our Love Story",
+    "sectionSubtitle": "Five cherished chapters that brought our families and hearts together",
+    "milestones": {
+      "firstMeeting": {
+        "title": "First Meeting",
+        "date": "October 2023",
+        "location": "Jubilee Hills, Hyderabad",
+        "description": "What began as a quiet evening conversation over filter coffee at an architectural book launch turned into hours of effortless laughter and shared dreams."
+      },
+      "firstDate": {
+        "title": "First Date",
+        "date": "December 2023",
+        "location": "Golconda Courtyard",
+        "description": "Walking along heritage stone arcades under the winter dusk, we discovered a mutual fondness for classical ragas, old cinema, and handwritten letters."
+      },
+      "proposal": {
+        "title": "The Proposal",
+        "date": "February 2026",
+        "location": "KBR Heritage Pavilion",
+        "description": "Surrounded by fragrant jasmine lamps at sunrise, Arjun knelt with an heirloom gold ring and asked Ananya to walk every season of life together."
+      },
+      "engagement": {
+        "title": "Engagement",
+        "date": "August 2026",
+        "location": "Hyderabad",
+        "description": "Amidst Vedic chants, silk sarees, turmeric, and joyous family blessings, both families exchanged tambulam and sealed our promise."
+      },
+      "weddingDay": {
+        "title": "Wedding Day",
+        "date": "February 14, 2027",
+        "location": "Rajwada Heritage Mandapam",
+        "description": "Under a canopy of fresh mogra and mango leaves, we take our seven sacred steps together—and we cannot wait to celebrate with you."
+      }
+    }
+  },
+  "events": {
+    "sectionTitle": "Wedding Events",
+    "sectionSubtitle": "Three days of sacred rituals, music, color, and joyful feasting",
+    "dateLabel": "Date",
+    "timeLabel": "Time",
+    "venueLabel": "Venue",
+    "addressLabel": "Address",
+    "dressCodeLabel": "Dress Code",
+    "directionsButton": "Google Maps Directions",
+    "loading": "Loading wedding schedule...",
+    "empty": "Events schedule is being prepared."
+  },
+  "gallery": {
+    "sectionTitle": "Wedding Gallery",
+    "sectionSubtitle": "Timeless portraits and candid memories from our journey",
+    "filters": {
+      "all": "All Memories",
+      "preWedding": "Pre-Wedding",
+      "engagement": "Engagement",
+      "couple": "Couple Portraits",
+      "family": "Family",
+      "traditional": "Traditional"
+    },
+    "closeLightbox": "Close photo viewer",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "empty": "No photos found in this category."
+  },
+  "rsvp": {
+    "sectionTitle": "RSVP",
+    "sectionSubtitle": "Kindly confirm your attendance by January 20, 2027 so we may welcome you warmly",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "you@example.com",
+    "phoneLabel": "Phone Number",
+    "phonePlaceholder": "+91 98480 12345",
+    "guestsLabel": "Number of Guests",
+    "attendanceLabel": "Will You Attend?",
+    "attendYes": "Yes, I will attend",
+    "attendNo": "Sorry, I cannot attend",
+    "dietaryLabel": "Dietary Preferences",
+    "dietaryOptions": {
+      "vegetarian": "Traditional South Indian Vegetarian",
+      "vegan": "Vegan / Plant-based",
+      "jain": "Jain Vegetarian (No Onion/Garlic)",
+      "glutenFree": "Gluten-Free",
+      "noPreference": "No Special Preference"
+    },
+    "messageLabel": "Personal Message",
+    "messagePlaceholder": "Share any travel notes, song requests, or blessings for the couple...",
+    "submitButton": "Confirm RSVP",
+    "submitting": "Sending RSVP...",
+    "successTitle": "Thank You for Your Response!",
+    "successYes": "We are delighted to welcome you and your party to our celebration on February 14, 2027.",
+    "successNo": "We will miss having you there in person, and we deeply appreciate your warm wishes.",
+    "submitAnother": "Submit Another RSVP",
+    "errors": {
+      "fullNameRequired": "Please enter your full name (at least 2 characters).",
+      "emailInvalid": "Please enter a valid email address.",
+      "phoneInvalid": "Please enter a valid phone number (7–24 digits).",
+      "guestsInvalid": "Number of guests must be between 1 and 15.",
+      "submitFailed": "Unable to save your RSVP right now. Please try again."
+    }
+  },
+  "wishes": {
+    "sectionTitle": "Guest Wishes",
+    "sectionSubtitle": "Leave your heartfelt blessings for Ananya & Arjun in Telugu or English",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "Enter your name",
+    "relationLabel": "Relation / City (Optional)",
+    "relationPlaceholder": "e.g., Bride's Cousin · Bengaluru",
+    "messageLabel": "Your Blessing or Wish",
+    "messagePlaceholder": "Write your warm wishes in Telugu or English...",
+    "submitButton": "Send Wishes",
+    "submitting": "Posting...",
+    "likeButton": "Blessing",
+    "likedLabel": "Blessed",
+    "successBanner": "Your blessing has been added to our wedding wall!",
+    "empty": "Be the first to share a wedding blessing with the couple.",
+    "errors": {
+      "nameRequired": "Please enter your name (at least 2 characters).",
+      "messageRequired": "Please write a message (at least 3 characters).",
+      "submitFailed": "Could not post your wish. Please try again."
+    }
+  },
+  "gifts": {
+    "sectionTitle": "Wedding Gift Registry",
+    "sectionSubtitle": "Your presence is our greatest blessing. For those who wish to contribute, here are thoughtful ways to celebrate with us.",
+    "honeymoon": {
+      "title": "Honeymoon Fund",
+      "description": "Help us create unforgettable memories on our post-wedding coastal retreat in Kerala and Sri Lanka.",
+      "suggested": "Suggested Gift: ₹5,000 · ₹11,000 · ₹21,000",
+      "action": "Contribute via UPI"
+    },
+    "homeEssentials": {
+      "title": "Home Essentials",
+      "description": "Handcrafted brass lamps, heirloom dining tableware, and woven linens for our new home together.",
+      "suggested": "Suggested Gift: ₹5,001 · ₹15,000",
+      "action": "Reserve Home Gift"
+    },
+    "giftCards": {
+      "title": "Curated Gift Cards",
+      "description": "Thoughtful vouchers for fine silk weaves, home decor, or dining experiences.",
+      "suggested": "Any comfortable amount (₹2,500+)",
+      "action": "View Details"
+    },
+    "bankTransfer": {
+      "title": "Bank Transfer",
+      "accountName": "Account Name: Arjun & Ananya Wedding Fund",
+      "bankName": "Bank: HDFC Bank, Jubilee Hills Branch",
+      "accountNumber": "Account No: 50100492817340",
+      "ifsc": "IFSC Code: HDFC0000512",
+      "copyButton": "Copy Account Details",
+      "copied": "Details Copied!"
+    },
+    "upi": {
+      "title": "UPI Payment QR Code",
+      "upiId": "ananya.arjun.wedding@hdfcbank",
+      "scanNote": "Scan with any UPI app (GPay, PhonePe, Paytm, BHIM)",
+      "copyUpi": "Copy UPI ID",
+      "copied": "UPI ID Copied!"
+    },
+    "pledgeSuccess": "Thank you for your generous blessing! Use the UPI or Bank details beside to complete your gift anytime."
+  },
+  "venue": {
+    "sectionTitle": "Venue & Directions",
+    "sectionSubtitle": "Join us at the historic hill-crest courtyard overlooking the city of pearls",
+    "venueName": "Rajwada Heritage Mandapam, Taj Falaknuma Courtyard",
+    "address": "Engine Bowli, Falaknuma, Hyderabad, Telangana 500053, India",
+    "directionsButton": "Get Google Maps Directions",
+    "landmarkNote": "25 minutes from Rajiv Gandhi International Airport · Valet parking and shuttle assistance available from main gate.",
+    "contactTitle": "Wedding Concierge & Hospitality",
+    "familyContact": "Sri Narayana Rao (Bride's Father): +91 98480 55110",
+    "coordinatorContact": "Hospitality Desk (Kavya): +91 98490 22334",
+    "emailContact": "concierge@ananyaarjun2027.com",
+    "whatsappButton": "Message on WhatsApp",
+    "mapLoading": "Loading interactive map...",
+    "mapPinTitle": "Rajwada Heritage Mandapam · Wedding Venue",
+    "mapQuotaFallback": "Interactive map preview is temporarily unavailable. Use the Google Maps Directions button for live navigation."
+  },
+  "admin": {
+    "title": "Admin Dashboard",
+    "subtitle": "Manage guest RSVPs, wedding wishes, gallery memories, and event schedules",
+    "signInPromptTitle": "Authorized Family Access",
+    "signInPromptBody": "Sign in with the authorized Google account to manage wedding registrations, moderate wishes, and update event details.",
+    "signInButton": "Sign in with Google",
+    "signOutButton": "Sign Out",
+    "unauthorizedTitle": "Access Restricted",
+    "unauthorizedBody": "Signed in as {email}. Only designated wedding administrators can access management controls.",
+    "tabs": {
+      "rsvps": "Guest RSVPs",
+      "wishes": "Wishes Moderation",
+      "gallery": "Gallery Management",
+      "events": "Events Management"
+    },
+    "stats": {
+      "totalRegistrations": "Total Registrations",
+      "attending": "Attending Responses",
+      "declined": "Declined Invitations",
+      "totalGuests": "Confirmed Guests"
+    },
+    "searchPlaceholder": "Search by guest name, email, or phone...",
+    "filterAll": "All",
+    "filterYes": "Attending",
+    "filterNo": "Declined",
+    "table": {
+      "name": "Guest Name",
+      "contact": "Contact",
+      "guests": "Guests",
+      "status": "Status",
+      "dietary": "Dietary",
+      "message": "Message",
+      "actions": "Actions"
+    },
+    "toggleStatus": "Toggle Status",
+    "delete": "Delete",
+    "approve": "Approve",
+    "hide": "Hide",
+    "approvedBadge": "Approved",
+    "hiddenBadge": "Hidden",
+    "noRsvps": "No RSVP registrations match your filter yet.",
+    "noWishes": "No guest wishes recorded in the database yet.",
+    "addGalleryTitle": "Add Photo to Gallery",
+    "photoTitleEn": "Title (English)",
+    "photoTitleTe": "Title (Telugu)",
+    "photoCaptionEn": "Caption (English)",
+    "photoCaptionTe": "Caption (Telugu)",
+    "photoCategory": "Category",
+    "photoImageSelect": "Select Curated Photograph",
+    "addPhotoButton": "Add Gallery Photo",
+    "addEventTitle": "Add or Update Event",
+    "saveEventButton": "Save Event",
+    "seedDefaultsButton": "Sync Default Events & Gallery to Cloud",
+    "seeding": "Syncing...",
+    "syncedSuccess": "Default events and gallery synced to Firestore."
+  },
+  "utilities": {
+    "musicPlay": "Play Wedding Instrumental",
+    "musicPause": "Pause Music",
+    "backToTop": "Back to Top",
+    "copyLink": "Copy Link",
+    "copied": "Copied!"
+  },
+  "footer": {
+    "tagline": "With boundless love and gratitude · Ananya & Arjun",
+    "datePlace": "February 14, 2027 · Hyderabad, India",
+    "rights": "Forever Together · Wedding Celebration",
+    "adminLink": "Admin Portal"
+  }
+}

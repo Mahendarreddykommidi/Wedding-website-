@@ -1,0 +1,195 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        (
+          request.auth.token.email == 'mahendarreddykommidi82@gmail.com' ||
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidRsvp(data) {
+      return data.keys().hasAll([
+          'fullName', 'email', 'phone', 'guestsCount', 'attendance',
+          'dietaryPreference', 'message', 'language', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'fullName', 'email', 'phone', 'guestsCount', 'attendance',
+          'dietaryPreference', 'message', 'language', 'createdAt'
+        ]) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 150 &&
+        data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 24 &&
+        data.phone.matches('^[+0-9\\s\\-()]{7,24}$') &&
+        data.guestsCount is int && data.guestsCount >= 1 && data.guestsCount <= 15 &&
+        data.attendance in ['yes', 'no'] &&
+        data.dietaryPreference is string && data.dietaryPreference.size() <= 80 &&
+        data.message is string && data.message.size() <= 600 &&
+        data.language in ['te', 'en'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidWish(data) {
+      return data.keys().hasAll([
+          'guestName', 'relation', 'message', 'language',
+          'likesCount', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'guestName', 'relation', 'message', 'language',
+          'likesCount', 'status', 'createdAt'
+        ]) &&
+        data.guestName is string && data.guestName.size() >= 2 && data.guestName.size() <= 80 &&
+        data.relation is string && data.relation.size() <= 60 &&
+        data.message is string && data.message.size() >= 3 && data.message.size() <= 500 &&
+        data.language in ['te', 'en'] &&
+        data.likesCount is int && data.likesCount >= 0 && data.likesCount <= 100000 &&
+        data.status in ['approved', 'hidden'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidEvent(data) {
+      return data.keys().hasAll([
+          'slug', 'order', 'titleEn', 'titleTe', 'dateEn', 'dateTe',
+          'timeEn', 'timeTe', 'venueEn', 'venueTe', 'addressEn', 'addressTe',
+          'dressCodeEn', 'dressCodeTe', 'descriptionEn', 'descriptionTe',
+          'imageUrl', 'lat', 'lng', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slug', 'order', 'titleEn', 'titleTe', 'dateEn', 'dateTe',
+          'timeEn', 'timeTe', 'venueEn', 'venueTe', 'addressEn', 'addressTe',
+          'dressCodeEn', 'dressCodeTe', 'descriptionEn', 'descriptionTe',
+          'imageUrl', 'lat', 'lng', 'updatedAt'
+        ]) &&
+        data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 40 &&
+        data.slug.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.order is int && data.order >= 0 && data.order <= 100 &&
+        data.titleEn is string && data.titleEn.size() >= 2 && data.titleEn.size() <= 80 &&
+        data.titleTe is string && data.titleTe.size() >= 2 && data.titleTe.size() <= 100 &&
+        data.dateEn is string && data.dateEn.size() >= 2 && data.dateEn.size() <= 60 &&
+        data.dateTe is string && data.dateTe.size() >= 2 && data.dateTe.size() <= 80 &&
+        data.timeEn is string && data.timeEn.size() >= 2 && data.timeEn.size() <= 60 &&
+        data.timeTe is string && data.timeTe.size() >= 2 && data.timeTe.size() <= 80 &&
+        data.venueEn is string && data.venueEn.size() >= 2 && data.venueEn.size() <= 100 &&
+        data.venueTe is string && data.venueTe.size() >= 2 && data.venueTe.size() <= 120 &&
+        data.addressEn is string && data.addressEn.size() >= 2 && data.addressEn.size() <= 200 &&
+        data.addressTe is string && data.addressTe.size() >= 2 && data.addressTe.size() <= 240 &&
+        data.dressCodeEn is string && data.dressCodeEn.size() >= 2 && data.dressCodeEn.size() <= 100 &&
+        data.dressCodeTe is string && data.dressCodeTe.size() >= 2 && data.dressCodeTe.size() <= 120 &&
+        data.descriptionEn is string && data.descriptionEn.size() >= 5 && data.descriptionEn.size() <= 600 &&
+        data.descriptionTe is string && data.descriptionTe.size() >= 5 && data.descriptionTe.size() <= 800 &&
+        data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 300 &&
+        data.lat is number && data.lng is number &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryPhoto(data) {
+      return data.keys().hasAll([
+          'titleEn', 'titleTe', 'captionEn', 'captionTe',
+          'category', 'imageUrl', 'order', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'titleEn', 'titleTe', 'captionEn', 'captionTe',
+          'category', 'imageUrl', 'order', 'createdAt'
+        ]) &&
+        data.titleEn is string && data.titleEn.size() >= 2 && data.titleEn.size() <= 100 &&
+        data.titleTe is string && data.titleTe.size() >= 2 && data.titleTe.size() <= 120 &&
+        data.captionEn is string && data.captionEn.size() <= 240 &&
+        data.captionTe is string && data.captionTe.size() <= 300 &&
+        data.category in ['preWedding', 'engagement', 'couple', 'family', 'traditional'] &&
+        data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 300 &&
+        data.order is int && data.order >= 0 && data.order <= 500 &&
+        data.createdAt is timestamp;
+    }
+
+    // RSVPs: Public guests may submit validated RSVPs; PII read/update/delete strictly Admin-only
+    match /rsvps/{rsvpId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(rsvpId) &&
+        isValidRsvp(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(rsvpId) &&
+        isAdmin() &&
+        isValidRsvp(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'attendance', 'guestsCount', 'dietaryPreference', 'message'
+        ]);
+      allow delete: if isValidId(rsvpId) && isAdmin();
+    }
+
+    // Wishes: Approved wishes are public; guests may create or like; admin moderates/deletes
+    match /wishes/{wishId} {
+      allow get: if isValidId(wishId) && (existing().status == 'approved' || isAdmin());
+      allow list: if resource.data.status == 'approved' || isAdmin();
+      allow create: if isValidId(wishId) &&
+        isValidWish(incoming()) &&
+        incoming().likesCount == 0 &&
+        incoming().status == 'approved' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(wishId) &&
+        isValidWish(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          (
+            existing().status == 'approved' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount']) &&
+            incoming().likesCount == existing().likesCount + 1
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'message', 'guestName', 'relation'])
+          )
+        );
+      allow delete: if isValidId(wishId) && isAdmin();
+    }
+
+    // Events: Public read, Admin write
+    match /events/{eventId} {
+      allow get: if isValidId(eventId);
+      allow list: if true;
+      allow create: if isValidId(eventId) && isAdmin() && isValidEvent(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(eventId) && isAdmin() && isValidEvent(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(eventId) && isAdmin();
+    }
+
+    // Gallery: Public read, Admin write
+    match /gallery/{photoId} {
+      allow get: if isValidId(photoId);
+      allow list: if true;
+      allow create: if isValidId(photoId) && isAdmin() && isValidGalleryPhoto(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(photoId) && isAdmin() && isValidGalleryPhoto(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(photoId) && isAdmin();
+    }
+
+    // Admins lookup collection
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isSignedIn() && (request.auth.uid == adminId || isAdmin());
+      allow list, write: if false;
+    }
+  }
+}
